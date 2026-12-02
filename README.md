@@ -292,13 +292,14 @@ at 600 × 384 and scales up to 2x (resizable, fixed aspect ratio).
 
 ## CI
 
-GitHub Actions builds on Linux/macOS/Windows, runs the unit tests, and validates the
-VST3 with [`pluginval`](https://github.com/Tracktion/pluginval) at strictness level 5;
-the macOS job also validates the AU with `auval`. The macOS and Windows jobs upload the
+When changes land on `dev` or `main` (or when run by hand), GitHub Actions builds on
+Linux/macOS/Windows, runs the unit tests, and validates the VST3 with
+[`pluginval`](https://github.com/Tracktion/pluginval) at strictness level 5; the macOS job also validates the AU with `auval`. The macOS and Windows jobs upload the
 unsigned AAX as its own artifact (`CookedEars-AAX-macOS` / `CookedEars-AAX-Windows`).
-Separate workflows run `rt_check` under RealtimeSanitizer, track `perf_bench` on the
+This build doesn't run on pull requests. On every pull request and push, separate
+workflows run `rt_check` under RealtimeSanitizer, track `perf_bench` on the
 [performance dashboard](https://zandersaudio.github.io/cooked-ears/dev/bench/), and
-send coverage to SonarCloud.
+build and run the unit tests on Linux for SonarCloud's coverage.
 
 When a pull request from `dev` is merged into `main`, the release workflow builds and
 tests all three platforms and publishes a GitHub Release containing:
