@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CookedEars User Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --rack: #2b2d31; --rack-rail: #3a3d42; --rack-ink: #d9dce0; --rack-ink-muted: #a3a9b1;
+  --plate-top: #dcdfe3; --plate-mid: #c6cacf; --plate-bottom: #b4b8be; --plate-edge: #8f9399;
+  --brush-light: rgba(255,255,255,0.06); --brush-dark: rgba(0,0,0,0.035);
+  --bevel-light: rgba(255,255,255,0.6); --groove-line: rgba(0,0,0,0.18);
+  --ink-strong: #1d1f23; --ink: #26292e; --ink-muted: #3d4148; --brand-red: #9e2a18;
+  --key-top: #3d3f44; --key-bottom: #1c1d20; --key-edge: #0d0e10; --key-legend: #efe9d6;
+  --window: #1b1c1f; --meter-window: #131416;
+  --screw-hi: #f6f7f8; --screw-mid: #9a9ea4; --screw-lo: #63676c; --screw-slot: #4b4e53;
+  --led-socket: #2a2b2e; --led-green: #39d353; --led-blue: #3fa9ff; --led-red: #ff4a3a; --led-amber: #ffb020; --led-status: #5cff6e;
+  --meter-low: #46e05a; --meter-mid: #ffbf2e; --meter-high: #ff4936;
+  --meter-low-off: #1f3322; --meter-mid-off: #3a3120; --meter-high-off: #3a2220;
+  --shadow-key: inset 0 1px 0 rgba(255,255,255,0.14), 0 1px 0 rgba(255,255,255,0.6), 0 2px 3px rgba(0,0,0,0.3);
+  --shadow-recess: inset 0 1px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.6);
+  --shadow-meter: inset 0 2px 6px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.65);
+  --shadow-engrave: 0 1px 0 rgba(255,255,255,0.55);
+  --shadow-unit: 0 1px 0 rgba(255,255,255,0.08), 0 10px 24px rgba(0,0,0,0.45);
+
+  --font-legend: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rack: #0b0c0d; --rack-rail: #1a1b1e; --rack-ink: #d9dce0; --rack-ink-muted: #9aa0a8;
+    --plate-top: #2e3034; --plate-mid: #1f2124; --plate-bottom: #17181b; --plate-edge: #0b0c0d;
+    --brush-light: rgba(255,255,255,0.025); --brush-dark: rgba(0,0,0,0.12);
+    --bevel-light: rgba(255,255,255,0.07); --groove-line: rgba(0,0,0,0.55);
+    --ink-strong: #eef0f2; --ink: #d9dce0; --ink-muted: #9aa0a8; --brand-red: #ff6a52;
+    --key-top: #4b4e54; --key-bottom: #2a2c30; --key-edge: #060708;
+    --window: #0c0d0e; --meter-window: #0a0b0c;
+    --screw-hi: #a3a7ad; --screw-mid: #55585d; --screw-lo: #2a2c2f; --screw-slot: #18191b;
+    --led-socket: #0b0c0d;
+    --meter-low-off: #18261a; --meter-mid-off: #2b2518; --meter-high-off: #2b1a18;
+    --shadow-key: inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.6);
+    --shadow-recess: inset 0 1px 3px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+    --shadow-meter: inset 0 2px 6px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.07);
+    --shadow-engrave: 0 -1px 0 rgba(0,0,0,0.6);
+    --shadow-unit: 0 0 0 1px rgba(255,255,255,0.04), 0 10px 24px rgba(0,0,0,0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --rack: #0b0c0d; --rack-rail: #1a1b1e; --rack-ink: #d9dce0; --rack-ink-muted: #9aa0a8;
+  --plate-top: #2e3034; --plate-mid: #1f2124; --plate-bottom: #17181b; --plate-edge: #0b0c0d;
+  --brush-light: rgba(255,255,255,0.025); --brush-dark: rgba(0,0,0,0.12);
+  --bevel-light: rgba(255,255,255,0.07); --groove-line: rgba(0,0,0,0.55);
+  --ink-strong: #eef0f2; --ink: #d9dce0; --ink-muted: #9aa0a8; --brand-red: #ff6a52;
+  --key-top: #4b4e54; --key-bottom: #2a2c30; --key-edge: #060708;
+  --window: #0c0d0e; --meter-window: #0a0b0c;
+  --screw-hi: #a3a7ad; --screw-mid: #55585d; --screw-lo: #2a2c2f; --screw-slot: #18191b;
+  --led-socket: #0b0c0d;
+  --meter-low-off: #18261a; --meter-mid-off: #2b2518; --meter-high-off: #2b1a18;
+  --shadow-key: inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.6);
+  --shadow-recess: inset 0 1px 3px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-meter: inset 0 2px 6px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.07);
+  --shadow-engrave: 0 -1px 0 rgba(0,0,0,0.6);
+  --shadow-unit: 0 0 0 1px rgba(255,255,255,0.04), 0 10px 24px rgba(0,0,0,0.7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+    var(--rack);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1120px; margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; }
+main { display: grid; gap: 28px; min-width: 0; }
+
+.unit {
+  position: relative; min-width: 0;
+  background:
+    repeating-linear-gradient(180deg, var(--brush-light) 0 1px, var(--brush-dark) 1px 2px),
+    linear-gradient(180deg, var(--plate-top), var(--plate-mid) 55%, var(--plate-bottom));
+  border: 1px solid var(--plate-edge);
+  border-radius: 6px;
+  box-shadow: var(--shadow-unit);
+  padding: 34px 44px 38px;
+}
+.s {
+  position: absolute; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--screw-hi), var(--screw-mid) 55%, var(--screw-lo));
+  box-shadow: 0 1px 0 var(--bevel-light), inset 0 -1px 1px rgba(0,0,0,0.35);
+}
+.s::after {
+  content: ""; position: absolute; left: 1.5px; right: 1.5px; top: 4.5px; height: 2px;
+  background: var(--screw-slot); border-radius: 1px; transform: rotate(var(--r, 35deg));
+}
+.tl { top: 9px; left: 9px; } .tr { top: 9px; right: 9px; --r: -20deg; }
+.bl { bottom: 9px; left: 9px; --r: 70deg; } .br { bottom: 9px; right: 9px; --r: 10deg; }
+
+.unit-head { display: flex; align-items: baseline; gap: 14px; }
+.unit-num { font: 500 12px/1 var(--font-mono); color: var(--ink-muted); letter-spacing: 0.04em; }
+h2 {
+  margin: 0; font: 700 24px/1.15 var(--font-legend); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-strong); text-shadow: var(--shadow-engrave); text-wrap: balance;
+}
+h3 {
+  margin: 30px 0 10px; font: 700 15px/1.2 var(--font-legend); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-strong); text-shadow: var(--shadow-engrave);
+}
+.groove { height: 2px; margin: 14px 0 20px; border-top: 1px solid var(--groove-line); border-bottom: 1px solid var(--bevel-light); }
+
+.unit p, .unit li { max-width: 66ch; }
+.unit p { margin: 0 0 14px; }
+.unit p:last-child { margin-bottom: 0; }
+.lead { font-size: 18px; line-height: 1.55; color: var(--ink-strong); }
+.unit ul, .unit ol { margin: 0 0 14px; padding-left: 22px; }
+.unit li { margin: 4px 0; }
+.unit li::marker { color: var(--ink-muted); }
+.muted { color: var(--ink-muted); }
+
+.key {
+  display: inline-block; padding: 1px 7px 0; margin: 0 1px;
+  font: 600 12px/18px var(--font-legend); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  color: var(--key-legend);
+  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+  border: 1px solid var(--key-edge); border-radius: 3px; box-shadow: var(--shadow-key);
+  vertical-align: 1px;
+}
+.win {
+  display: inline-block; padding: 0 7px; margin: 0 1px;
+  font: 600 12px/19px var(--font-legend); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--key-legend); background: var(--window); border-radius: 2px; box-shadow: var(--shadow-recess);
+  vertical-align: 1px;
+}
+.win.amber { color: var(--led-amber); }
+.lg {
+  font-family: var(--font-legend); font-weight: 700; font-size: 1.05em; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--ink-strong);
+}
+code, .mono { font: 500 0.86em/1.4 var(--font-mono); color: var(--ink-strong); overflow-wrap: anywhere; }
+
+.table-wrap { overflow-x: auto; margin: 6px 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th {
+  text-align: left; padding: 0 14px 8px 0;
+  font: 600 12px/1.2 var(--font-legend); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted);
+  border-bottom: 1px solid var(--groove-line);
+}
+td { padding: 11px 14px 11px 0; vertical-align: top; border-bottom: 1px solid var(--groove-line); border-top: 1px solid var(--bevel-light); }
+tr:last-child td { border-bottom: 0; }
+td.name {
+  font: 700 15px/1.35 var(--font-legend); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-strong); white-space: nowrap; text-shadow: var(--shadow-engrave);
+}
+td.range { font: 500 13px/1.5 var(--font-mono); color: var(--ink-muted); white-space: nowrap; }
+td.range.wrap { white-space: normal; min-width: 150px; }
+.spec td:last-child { min-width: 220px; }
+.spec { table-layout: fixed; min-width: 560px; }
+.spec th:first-child { width: 24%; }
+.spec:has(th:nth-child(3)) th:nth-child(2) { width: 27%; }
+.spec td.range { white-space: normal; }
+.spec td.name { white-space: normal; }
+.paths td.range { white-space: normal; overflow-wrap: anywhere; min-width: 160px; }
+
+.led {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  --c: var(--led-amber); --b: 1;
+  background: radial-gradient(circle at 40% 35%, #fff 0 1px, var(--c) 4px);
+  box-shadow: 0 0 calc(8px * var(--b)) color-mix(in srgb, var(--c) calc(var(--b) * 70%), transparent), 0 0 0 1px rgba(0,0,0,0.35);
+  opacity: calc(0.25 + 0.75 * var(--b));
+}
+.led.green { --c: var(--led-green); } .led.blue { --c: var(--led-blue); }
+.led.red { --c: var(--led-red); } .led.status { --c: var(--led-status); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 40px; padding-bottom: 42px; }
+.wordmark { font: 700 34px/1 var(--font-legend); letter-spacing: 0.04em; margin: 0 0 14px; }
+.wordmark .z { color: var(--ink-strong); text-shadow: var(--shadow-engrave); }
+.wordmark .p { color: var(--brand-red); }
+.badge { margin-bottom: 18px; }
+.badge .win { font-size: 13px; line-height: 22px; padding: 0 10px; letter-spacing: 0.18em; }
+.hero h1 { margin: 0 0 14px; font: 700 40px/1.05 var(--font-legend); letter-spacing: 0.02em; color: var(--ink-strong); text-shadow: var(--shadow-engrave); text-wrap: balance; }
+
+.console { display: grid; gap: 12px; }
+.console-row { display: flex; justify-content: space-between; align-items: baseline; }
+.legend { font: 700 11px/14px var(--font-legend); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); text-shadow: var(--shadow-engrave); }
+.readout { font: 500 11px/14px var(--font-mono); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.meter {
+  height: 132px; padding: 8px; border-radius: 4px; background: var(--meter-window); box-shadow: var(--shadow-meter);
+  display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; align-items: end;
+  cursor: ew-resize; touch-action: none; user-select: none;
+}
+.meter:focus-visible { outline: 2px solid var(--led-amber); outline-offset: 3px; }
+.col {
+  border-radius: 1px;
+  -webkit-mask: repeating-linear-gradient(to top, #000 0 4px, transparent 4px 6px);
+  mask: repeating-linear-gradient(to top, #000 0 4px, transparent 4px 6px);
+}
+.axis { display: flex; justify-content: space-between; padding: 0 8px; }
+.strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 0;
+  border-top: 1px solid var(--groove-line); border-bottom: 1px solid var(--bevel-light);
+  box-shadow: inset 0 -1px 0 var(--groove-line), 0 -1px 0 var(--bevel-light);
+}
+.cell { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cell .legend { font-size: 12px; letter-spacing: 0.08em; }
+.hint { font-size: 13px; color: var(--ink-muted); margin: 0; }
+
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 4px; }
+.four > div { padding: 4px 18px 0; border-left: 1px solid var(--groove-line); box-shadow: inset 1px 0 0 var(--bevel-light); }
+.four > div:first-child { border-left: 0; box-shadow: none; padding-left: 0; }
+.four .legend { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+.four p { font-size: 15px; line-height: 1.5; margin: 0; }
+
+ol.steps { list-style: none; padding: 0; margin: 4px 0 18px; display: grid; gap: 14px; counter-reset: step; }
+ol.steps li { position: relative; padding-left: 44px; margin: 0; counter-increment: step; }
+ol.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 1px;
+  display: grid; place-items: center; width: 26px; height: 22px;
+  font: 600 13px/1 var(--font-mono); color: var(--key-legend);
+  background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+  border: 1px solid var(--key-edge); border-radius: 3px; box-shadow: var(--shadow-key);
+}
+
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 6px 0 18px; }
+.role {
+  padding: 16px 16px 14px; border-radius: 4px;
+  box-shadow: var(--shadow-recess); background: color-mix(in srgb, var(--plate-bottom) 70%, var(--groove-line));
+}
+.role .key { margin: 0 0 10px; display: inline-flex; align-items: center; gap: 7px; }
+.role .where { font: 600 12px/1.3 var(--font-legend); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 6px; }
+.role p { font-size: 15px; line-height: 1.5; margin: 0; }
+
+.note { display: flex; gap: 12px; align-items: baseline; margin: 18px 0 0; padding: 12px 16px; border-radius: 4px; background: var(--window); box-shadow: var(--shadow-recess); color: var(--key-legend); font-size: 15px; }
+.note .led { transform: translateY(1px); }
+.note p { margin: 0; max-width: none; }
+.note .lg { color: var(--key-legend); }
+
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); }
+.rail-title { font: 700 12px/1 var(--font-legend); letter-spacing: 0.22em; text-transform: uppercase; color: var(--rack-ink-muted); margin: 6px 0 14px; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rail a {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 3px;
+  font: 600 14px/1.2 var(--font-legend); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rack-ink-muted); text-decoration: none;
+}
+.rail a:hover { color: var(--rack-ink); background: var(--rack-rail); }
+.rail a:focus-visible { outline: 2px solid var(--led-amber); outline-offset: 1px; }
+.rail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--led-socket); box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.06); flex: none; }
+.rail a.on { color: var(--rack-ink); }
+.rail a.on .dot { background: radial-gradient(circle at 40% 35%, #fff 0 0.5px, var(--led-amber) 3px); box-shadow: 0 0 7px rgba(255,176,32,0.7); }
+.rail .num { font: 500 11px/1 var(--font-mono); letter-spacing: 0; color: inherit; opacity: 0.7; width: 18px; }
+
+a { color: inherit; }
+.unit a { color: var(--ink-strong); text-decoration-color: var(--brand-red); text-underline-offset: 3px; }
+
+footer { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--rack-ink-muted); font: 600 12px/1.4 var(--font-legend); letter-spacing: 0.16em; text-transform: uppercase; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav.rail { position: static; }
+  .rail ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  .rail a { padding: 5px 8px; background: var(--rack-rail); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 720px) {
+  .unit { padding: 30px 22px 32px; }
+  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .four > div:nth-child(3) { border-left: 0; box-shadow: none; padding-left: 0; }
+  .roles { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: 32px; }
+  .wordmark { font-size: 28px; }
+  h2 { font-size: 21px; }
+  .spec td:last-child { min-width: 200px; }
+}
+@media (max-width: 600px) {
+    .spec { min-width: 0; table-layout: auto; }
+  .spec thead { display: none; }
+  .spec, .spec tbody, .spec td { display: block; width: auto; }
+  .spec tr {
+    display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 12px 0;
+    border-bottom: 1px solid var(--groove-line); border-top: 1px solid var(--bevel-light);
+  }
+  .spec tr:last-child { border-bottom: 0; }
+  .spec td { border: 0; padding: 0; min-width: 0; }
+  .spec td:last-child { grid-column: 1 / -1; min-width: 0; }
+  .spec td.range { text-align: right; align-self: baseline; }
+  .rail a { font-size: 12px; padding: 4px 7px; gap: 7px; }
+  .rail .num { width: 14px; }
+}
+@media (max-width: 420px) {
+  .four { grid-template-columns: minmax(0, 1fr); }
+  .four > div { border-left: 0; box-shadow: none; padding-left: 0; }
+  .meter { height: 110px; }
+}
+
+.scorebox { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 14px 18px; border-radius: 4px; background: var(--meter-window); box-shadow: var(--shadow-meter); }
+.big { font: 500 64px/1 var(--font-mono); color: var(--key-legend); font-variant-numeric: tabular-nums; min-width: 2.2ch; text-align: right; }
+.scorebox .readout { color: #8b9097; }
+.segs { height: 18px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; cursor: ew-resize; touch-action: none; user-select: none; border-radius: 2px; }
+.segs:focus-visible { outline: 2px solid var(--led-amber); outline-offset: 4px; }
+.seg { border-radius: 1px; }
+.formula { margin: 6px 0 16px; padding: 14px 18px; border-radius: 4px; background: var(--window); box-shadow: var(--shadow-recess); color: var(--key-legend); font: 500 13px/1.75 var(--font-mono); overflow-x: auto; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="layout">
+    <nav class="rail" aria-label="Contents">
+      <p class="rail-title">Contents</p>
+      <ol>
+        <li><a href="#installing"><span class="dot"></span><span class="num">01</span>Installing</a></li>
+        <li><a href="#quick-start"><span class="dot"></span><span class="num">02</span>Quick start</a></li>
+        <li><a href="#face"><span class="dot"></span><span class="num">03</span>The face</a></li>
+        <li><a href="#score"><span class="dot"></span><span class="num">04</span>The Cooked score</a></li>
+        <li><a href="#tracking"><span class="dot"></span><span class="num">05</span>What it tracks</a></li>
+        <li><a href="#snapshots"><span class="dot"></span><span class="num">06</span>Snapshots and A/B</a></li>
+        <li><a href="#setup"><span class="dot"></span><span class="num">07</span>Setup</a></li>
+        <li><a href="#calibration"><span class="dot"></span><span class="num">08</span>Calibration</a></li>
+        <li><a href="#data"><span class="dot"></span><span class="num">09</span>Your data</a></li>
+        <li><a href="#appearance"><span class="dot"></span><span class="num">10</span>Appearance</a></li>
+        <li><a href="#troubleshooting"><span class="dot"></span><span class="num">11</span>Troubleshooting</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="unit hero" id="top" aria-labelledby="title">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div>
+          <p class="wordmark"><span class="z">ZANDERS</span> <span class="p">CookedEars</span></p>
+          <div class="badge"><span class="win">User manual</span></div>
+          <h1 id="title">Know when your ears have had enough, and hear what changed.</h1>
+          <p class="lead">Cooked Ears sits on your master and keeps an estimate of how tired and used to the mix your ears are: how long you've listened, how loud, how often you've looped the same bars, and how long since a break. Press <span class="key">Compare</span> to hear the same bars as they sounded an hour ago, at the start of the session or yesterday, matched in loudness.</p>
+        </div>
+        <div class="console" aria-label="Cooked score demo">
+          <div class="console-row"><span class="legend">Cooked</span><span class="readout">ESTIMATE</span></div>
+          <div class="scorebox">
+            <span class="big" id="big">42</span>
+            <div>
+              <div class="segs" id="segs" role="slider" tabindex="0" aria-label="Cooked score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-valuetext="42 out of 100"></div>
+              <div class="axis" style="padding:6px 0 0"><span class="readout">0</span><span class="readout">50</span><span class="readout">100</span></div>
+            </div>
+          </div>
+          <div class="strip">
+            <div class="cell"><span class="led green" style="--b:1"></span><span class="legend">Listen</span></div>
+            <div class="cell"><span class="led red" style="--b:1"></span><span class="legend">Rec</span></div>
+            <div class="cell"><span class="led blue" style="--b:0"></span><span class="legend">Snap</span></div>
+            <div class="cell"><span class="led" id="breakled" style="--b:0"></span><span class="legend">Break</span></div>
+          </div>
+          <p class="hint">Drag across the meter to see the score. At 70, the default NUDGE, the amber BREAK light comes on.</p>
+        </div>
+      </section>
+
+      <section class="unit" aria-labelledby="glance">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">00</span><h2 id="glance">Four lights, one meaning each</h2></div>
+        <div class="groove"></div>
+        <p>Cooked Ears passes your audio through untouched, bit for bit. The only time you hear anything else is while COMPARE plays a snapshot. The lights at the bottom of the face tell you what it is doing.</p>
+        <div class="four">
+          <div><span class="legend"><span class="led green"></span>Listen</span><p>Audio above the silence threshold: this is counted as listening.</p></div>
+          <div><span class="legend"><span class="led red"></span>Rec</span><p>The output is being saved as a snapshot take.</p></div>
+          <div><span class="legend"><span class="led blue"></span>Snap</span><p>You are hearing a snapshot, not the live mix.</p></div>
+          <div><span class="legend"><span class="led"></span>Break</span><p>The score has passed NUDGE: a good moment for a break.</p></div>
+        </div>
+        <div class="note"><span class="led" style="--b:1"></span><p><span class="lg">The Cooked score is an estimate.</span> It is a rough, tunable indication of listening fatigue and habituation. It is not a medical measurement, it says nothing about hearing damage, and a low score does not mean your listening is safe.</p></div>
+      </section>
+
+      <section class="unit" id="installing" aria-labelledby="h-install">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">01</span><h2 id="h-install">Installing</h2></div>
+        <div class="groove"></div>
+        <p>Cooked Ears comes as a VST3 (Ableton Live, FL Studio and most other DAWs), an AU (Logic Pro, Mac only), an AAX for Pro Tools and a standalone app.</p>
+        <div class="table-wrap">
+          <table class="paths">
+            <thead><tr><th scope="col"></th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Download</td><td class="range">ZandersCookedEars-macOS-universal.pkg</td><td class="range">ZandersCookedEars-Windows-x64.zip</td></tr>
+              <tr><td class="name">Computers</td><td>Apple Silicon and Intel</td><td>64-bit</td></tr>
+              <tr><td class="name">VST3</td><td class="range">/Library/Audio/Plug-Ins/VST3</td><td class="range">C:\Program Files\Common Files\VST3</td></tr>
+              <tr><td class="name">AU</td><td class="range">/Library/Audio/Plug-Ins/Components</td><td class="muted">Not on Windows</td></tr>
+              <tr><td class="name">AAX</td><td class="range">/Library/Application Support/Avid/Audio/Plug-Ins</td><td class="range">C:\Program Files\Common Files\Avid\Audio\Plug-Ins</td></tr>
+              <tr><td class="name">Standalone</td><td class="range">/Applications</td><td>Anywhere you like</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>On a Mac</strong>, run the installer. It puts every format in its place.</p>
+        <p><strong>On Windows</strong>, unzip the download and copy each plug-in to its folder in the table.</p>
+        <p>Then restart your DAW so it scans for new plug-ins. Cooked Ears is listed under <strong>ZandersAudio</strong> as <strong>ZandersCookedEars</strong>, among the analysers.</p>
+      </section>
+
+      <section class="unit" id="quick-start" aria-labelledby="h-quick">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">02</span><h2 id="h-quick">Quick start</h2></div>
+        <div class="groove"></div>
+        <ol class="steps">
+          <li>Put Cooked Ears <strong>last on your master</strong> track, after any limiter, so it hears what you hear. In Ableton Live, drop it at the end of the Main track's device chain; in FL Studio, the last slot of the Master mixer track; in Logic, the last Audio FX slot of the Stereo Out; in Pro Tools, the last insert on your master fader.</li>
+          <li>Work as usual. The green <span class="lg">Listen</span> light shows that your listening is counted, and the red <span class="lg">Rec</span> light that the output is saved as a snapshot.</li>
+          <li>Loop a section a few times. The heat map fills in and the readout tells you how often you've heard it.</li>
+          <li>After a while, press <span class="key">Compare</span>. You hear the same bars as they sounded an hour ago, at the same loudness as now. Use the arrows on the source window for SESSION START or YESTERDAY.</li>
+          <li>When the amber <span class="lg">Break</span> light comes on, take a break of at least 10 minutes. Press <span class="key">OK</span> to hide the nudge for 20 minutes.</li>
+        </ol>
+      </section>
+
+      <section class="unit" id="face" aria-labelledby="h-face">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">03</span><h2 id="h-face">The face</h2></div>
+        <div class="groove"></div>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th scope="col">Part</th><th scope="col">What it shows</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Cooked</td><td>The score from 0 to 100 with its meter, marked EST. because it is an estimate. Hover for how it is made up.</td></tr>
+              <tr><td class="name">Session · Today</td><td>Listening time in this session and today, counted across every project and every instance.</td></tr>
+              <tr><td class="name">Since break</td><td>Time since your last break: silence of at least BREAK minutes.</td></tr>
+              <tr><td class="name">Loudness</td><td>The session's average loudness while listening: LUFS, or dB SPL when calibrated.</td></tr>
+              <tr><td class="name">Exposure</td><td>Loudness-hours this session (LH): listening time weighted by level. See The Cooked score.</td></tr>
+              <tr><td class="name">Session timeline</td><td>One column per minute of the session, as tall as it was loud. Blue marks show where snapshot takes start; an amber mark shows the take you are comparing with.</td></tr>
+              <tr><td class="name">Bars heard</td><td>A heat map of bars by how often you've heard them this session, brighter for more. The current loop is outlined and the playhead bar is amber. The readout above it says which bar is playing and how many times you've heard it; hover for the full sentence.</td></tr>
+              <tr><td class="name">A/B</td><td><span class="key">Compare</span>, the source window and a readout of the take you hear: how old it is and how much it was matched.</td></tr>
+              <tr><td class="name">Nudge window</td><td>The break nudge and the NUDGE level, with <span class="key">OK</span> to snooze it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="unit" id="score" aria-labelledby="h-score">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">04</span><h2 id="h-score">The Cooked score</h2></div>
+        <div class="groove"></div>
+        <p>The score is a weighted average of four parts. Each part runs from 0 to 1 and stops at 1 (that is what <code>clamp</code> means below):</p>
+        <div class="formula">time     = clamp( max( session hours / 3 , today hours / 8 ) )
+loudness = clamp( loudness-hours / 4 )
+loops    = clamp( log2(1 + N) / log2(64) )       N = plays of the current loop
+rest     = clamp( minutes since last break / 90 )
+
+Cooked   = 100 × (Wt·time + Wl·loudness + Wp·loops + Wr·rest) / (Wt + Wl + Wp + Wr)</div>
+        <p>The weights <span class="lg">Wt, Wl, Wp, Wr</span> are TIME, LOUD, LOOPS and REST in SETUP, 25, 30, 20 and 25 by default. A weight of 0 leaves that part out. So, with the defaults: three hours of listening fills the time part, and so does a full eight-hour day; the 63rd play of the same loop fills the loops part; and 90 minutes without a break fills the rest part.</p>
+        <h3>Loudness-hours</h3>
+        <p>Loudness-hours weigh time by level with a 3 dB exchange rate: one hour at the anchor level is one loudness-hour, every 3 dB louder doubles it, every 3 dB quieter halves it.</p>
+        <div class="formula">loudness-hours += 10^((L − anchor) / 10) × seconds / 3600</div>
+        <p>Uncalibrated, <code>L</code> is the momentary loudness in LUFS and the anchor is −14 LUFS. Calibrated, <code>L</code> is in dB SPL at your listening position and the anchor is 83 dB SPL. These anchors are reference points for the estimate, not safe limits.</p>
+        <h3>The break nudge</h3>
+        <p>When the score rises past NUDGE (70 by default), the amber <span class="lg">Break</span> light and a line of text come on at the bottom of the face. Nothing pops up and the audio is not touched. <span class="key">OK</span> snoozes it for 20 minutes. It comes back only after the score has fallen 10 below NUDGE and risen past it again. Turn it off with <span class="key">Nudges</span> in SETUP.</p>
+        <div class="note"><span class="led" style="--b:1"></span><p>The score is an estimate built from simple measures. It is not a measurement of your hearing and makes no claim about hearing damage. If your ears ring, feel full or hurt, stop listening.</p></div>
+      </section>
+
+      <section class="unit" id="tracking" aria-labelledby="h-track">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">05</span><h2 id="h-track">What it tracks</h2></div>
+        <div class="groove"></div>
+        <h3 style="margin-top:0">Listening time</h3>
+        <p>Every 100 ms with a momentary loudness (BS.1770, 400 ms) at or above THRESH counts as listening. Time is kept in one file on your computer, so it carries on when you close the plug-in, reopen the project or switch projects. With several Cooked Ears open at once, in two projects or two DAWs, only the one hearing audio counts, so time is never counted twice. Bounces and freezes don't count, because nobody is listening to them.</p>
+        <h3>Sessions and breaks</h3>
+        <p>Silence of at least BREAK minutes (10 by default) is a break. Silence of at least SESSION (2 hours by default) ends the session: the next sound starts a new one. <span class="key">New session</span> in SETUP starts one straight away. Today's time starts again at midnight.</p>
+        <h3>Loops</h3>
+        <p>Cooked Ears follows the host's playhead. A bar counts as heard once a quarter of it has played. When the playhead jumps back, it reads the bars since the jump target as a loop: the readout says, for example, <em>You've heard bars 17-24 5 times this session</em>, counting the bar in the loop you've heard least. Loops and the heat map are saved with your project.</p>
+      </section>
+
+      <section class="unit" id="snapshots" aria-labelledby="h-snap">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">06</span><h2 id="h-snap">Snapshots and A/B</h2></div>
+        <div class="groove"></div>
+        <p>While the transport plays, the output is saved in the background as <strong>takes</strong>: one take per pass, from play (or a jump) to stop (or the next jump), with its position in the song. Takes are lossless FLAC with their timestamps. Takes under a second, and silent ones, are thrown away. When the store reaches STORE (2 GB by default), the oldest takes are deleted first.</p>
+        <p><span class="key">Compare</span> switches you from the live mix to a take of the same bars, following the playhead. The source window picks which take:</p>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th scope="col">Source</th><th scope="col">Plays</th></tr></thead>
+            <tbody>
+              <tr><td class="name">1 hour ago</td><td>The take nearest to one hour ago. The default.</td></tr>
+              <tr><td class="name">Session start</td><td>The earliest take of this session.</td></tr>
+              <tr><td class="name">Yesterday</td><td>Yesterday's take nearest to this time of day.</td></tr>
+              <tr><td class="name">Picked</td><td>A take you choose: click the source window for the list of takes that cover the playhead.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Only takes that cover the playhead, at the same sample rate, are used. If there isn't one, the readout says <span class="win">No take here</span> and you keep hearing the live mix.</p>
+        <p>The take is <strong>loudness-matched</strong> to the newest other take of the same bars, by up to ±12 dB, so you hear the difference in the mix rather than in level. The readout shows the match, for example <span class="win">1 h ago · match +1.5 dB</span>. Switching crossfades over 30 ms, so there are no clicks. Both COMPARE and the source can be automated.</p>
+      </section>
+
+      <section class="unit" id="setup" aria-labelledby="h-setup">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">07</span><h2 id="h-setup">Setup</h2></div>
+        <div class="groove"></div>
+        <p><span class="key">Setup</span> in the header swaps the meters for these settings. They are shared by every Cooked Ears and kept on your computer, not in the project.</p>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th scope="col">Control</th><th scope="col">Range · default</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Thresh</td><td class="range">−70 to −20 LUFS · −50</td><td>Below this momentary loudness it counts as silence, not listening.</td></tr>
+              <tr><td class="name">Break</td><td class="range">1 to 60 min · 10</td><td>Silence this long counts as a break.</td></tr>
+              <tr><td class="name">Session</td><td class="range">30 min to 12 h · 2 h</td><td>Silence this long ends the session.</td></tr>
+              <tr><td class="name">Store</td><td class="range">0.25 to 20 GB · 2 GB</td><td>Size cap for all snapshot takes; the oldest go first.</td></tr>
+              <tr><td class="name">Time</td><td class="range">0 to 100 · 25</td><td>Weight of listening time in the score.</td></tr>
+              <tr><td class="name">Loud</td><td class="range">0 to 100 · 30</td><td>Weight of loudness-hours in the score.</td></tr>
+              <tr><td class="name">Loops</td><td class="range">0 to 100 · 20</td><td>Weight of loop repetition in the score.</td></tr>
+              <tr><td class="name">Rest</td><td class="range">0 to 100 · 25</td><td>Weight of time since your last break in the score.</td></tr>
+              <tr><td class="name">Nudge</td><td class="range">10 to 100 · 70</td><td>The score at which the break nudge comes on.</td></tr>
+              <tr><td class="name">Ref</td><td class="range">−36 to −6 LUFS · −20</td><td>The loudness of your calibration signal.</td></tr>
+              <tr><td class="name">SPL</td><td class="range">50 to 110 dB · 79</td><td>What your SPL meter read for that signal.</td></tr>
+              <tr><td class="name">Offset</td><td class="range">readout</td><td>SPL minus REF: added to LUFS to give dB SPL. CAL OFF while not calibrated.</td></tr>
+              <tr><td class="name">Nudges</td><td class="range">on / off · on</td><td>Shows or hides the break nudge.</td></tr>
+              <tr><td class="name">Calibrate</td><td class="range">on / off · off</td><td>Uses REF and SPL to show levels in dB SPL.</td></tr>
+              <tr><td class="name">New session</td><td class="range">key</td><td>Starts a new session now.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Two controls are plug-in parameters, saved with the project and open to automation: <span class="lg">Snapshot</span> (COMPARE: Live or Snapshot, default Live) and <span class="lg">Source</span> (1 Hour Ago, Session Start, Yesterday or Picked; default 1 Hour Ago).</p>
+      </section>
+
+      <section class="unit" id="calibration" aria-labelledby="h-cal">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">08</span><h2 id="h-cal">Calibration</h2></div>
+        <div class="groove"></div>
+        <p>Without calibration Cooked Ears only knows how loud the signal is, not how loud your speakers or headphones play it, so it shows LUFS and never dB SPL. To calibrate your monitors:</p>
+        <ol class="steps">
+          <li>Play a steady signal on the master that Cooked Ears reads at REF (−20 LUFS by default). Pink noise is ideal.</li>
+          <li>Set your monitor level where you usually work and leave it there.</li>
+          <li>Measure the level at your listening position with an SPL meter (C-weighted, slow).</li>
+          <li>In SETUP, set <span class="lg">SPL</span> to the reading and switch <span class="key">Calibrate</span> on. OFFSET shows the difference.</li>
+        </ol>
+        <p>If you change your monitor level or switch to headphones, the calibration no longer holds: calibrate again or switch it off.</p>
+      </section>
+
+      <section class="unit" id="data" aria-labelledby="h-data">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">09</span><h2 id="h-data">Your data</h2></div>
+        <div class="groove"></div>
+        <p>Everything stays on your computer. Cooked Ears has no network code and uploads nothing. It keeps one folder:</p>
+        <div class="table-wrap">
+          <table class="paths">
+            <thead><tr><th scope="col">System</th><th scope="col">Folder</th></tr></thead>
+            <tbody>
+              <tr><td class="name">macOS</td><td class="range">~/Library/Application Support/Zanders/CookedEars</td></tr>
+              <tr><td class="name">Windows</td><td class="range">%APPDATA%\Zanders\CookedEars</td></tr>
+              <tr><td class="name">Linux</td><td class="range">~/.config/Zanders/CookedEars</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>It holds <code>ledger.json</code> (listening times and breaks, the last 24 hours by the minute and 14 days of totals), <code>CookedEars.settings</code> (SETUP) and <code>Snapshots</code> (a folder of takes per project). Delete the folder to start over.</p>
+      </section>
+
+      <section class="unit" id="appearance" aria-labelledby="h-look">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">10</span><h2 id="h-look">Appearance</h2></div>
+        <div class="groove"></div>
+        <p>The theme switch beside SETUP sets the look: <span class="lg">Light</span> (brushed aluminium), <span class="lg">Dark</span> (black anodised) or <span class="lg">Auto</span>, which follows your computer's setting. The choice is shared by every Zanders plug-in.</p>
+        <p>The window can be resized up to twice its size: drag its corner and the whole panel scales.</p>
+      </section>
+
+      <section class="unit" id="troubleshooting" aria-labelledby="h-trouble">
+        <i class="s tl"></i><i class="s tr"></i><i class="s bl"></i><i class="s br"></i>
+        <div class="unit-head"><span class="unit-num">11</span><h2 id="h-trouble">Tips and troubleshooting</h2></div>
+        <div class="groove"></div>
+        <h3 style="margin-top:0">Tips</h3>
+        <ul>
+          <li>Compare with SESSION START before you bounce: it is the best check that hours of tweaking made the mix better.</li>
+          <li>If the loops part climbs fast, render the section and come back to it later rather than looping it again.</li>
+          <li>Set REST and BREAK to suit how you work: a 5-minute BREAK counts shorter pauses as breaks.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="table-wrap">
+          <table class="spec">
+            <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cooked Ears doesn't appear in my DAW</strong></td><td>Restart the DAW or run its plug-in scan again. Check that the plug-in is in its folder under Installing. In Logic, check Plug-in Manager for an AU that failed validation.</td></tr>
+              <tr><td><strong>Listen stays dark</strong></td><td>The output is below THRESH. Lower THRESH, or check that Cooked Ears is on the master and after the fader.</td></tr>
+              <tr><td><strong>Bars heard stays empty</strong></td><td>The host isn't sending a playhead position. Start the transport; the standalone app has no transport.</td></tr>
+              <tr><td><strong>COMPARE says No take here</strong></td><td>No take covers this position at this sample rate yet. Play the section once, or choose another source.</td></tr>
+              <tr><td><strong>Takes vanish</strong></td><td>The store reached STORE and deleted the oldest. Raise STORE.</td></tr>
+              <tr><td><strong>Time seems too low</strong></td><td>Only one instance counts at a time, and bounces don't count.</td></tr>
+              <tr><td><strong>Pro Tools doesn't list it</strong></td><td>An unsigned AAX loads only in Pro Tools Developer. Release builds are signed when signing is set up.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer><span>ZandersAudio · CookedEars</span><span>User manual · December 2026</span></footer>
+</div>
+
+<script>
+(function () {
+  var segs = document.getElementById('segs');
+  var big = document.getElementById('big');
+  var breakLed = document.getElementById('breakled');
+  var cells = [];
+  for (var i = 0; i < 20; i++) {
+    var c = document.createElement('div');
+    c.className = 'seg';
+    c.dataset.p = (i + 0.5) / 20;
+    segs.appendChild(c);
+    cells.push(c);
+  }
+  function zone(p) { return p < 0.6 ? 'low' : (p < 0.85 ? 'mid' : 'high'); }
+  var score = 42;
+  function setScore(v) {
+    score = Math.max(0, Math.min(100, Math.round(v)));
+    cells.forEach(function (c) {
+      var p = +c.dataset.p;
+      var lit = score > 0 && p * 100 <= score + 2.5;
+      c.style.background = 'var(--meter-' + zone(p) + (lit ? '' : '-off') + ')';
+    });
+    big.textContent = score;
+    segs.setAttribute('aria-valuenow', score);
+    segs.setAttribute('aria-valuetext', score + ' out of 100');
+    breakLed.style.setProperty('--b', score >= 70 ? '1' : '0');
+  }
+  setScore(score);
+  function fromEvent(e) {
+    var r = segs.getBoundingClientRect();
+    return (e.clientX - r.left) / r.width * 100;
+  }
+  var dragging = false;
+  segs.addEventListener('pointerdown', function (e) { dragging = true; segs.setPointerCapture(e.pointerId); setScore(fromEvent(e)); });
+  segs.addEventListener('pointermove', function (e) { if (dragging) setScore(fromEvent(e)); });
+  segs.addEventListener('pointerup', function () { dragging = false; });
+  segs.addEventListener('pointercancel', function () { dragging = false; });
+  segs.addEventListener('keydown', function (e) {
+    var step = e.shiftKey ? 10 : 1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setScore(score + step); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setScore(score - step); e.preventDefault(); }
+    else if (e.key === 'Home') { setScore(0); e.preventDefault(); }
+    else if (e.key === 'End') { setScore(100); e.preventDefault(); }
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting ? en.boundingClientRect.top : undefined; });
+      var best = null, bestTop = Infinity;
+      Object.keys(visible).forEach(function (id) {
+        var t = visible[id];
+        if (t !== undefined && Math.abs(t) < bestTop) { bestTop = Math.abs(t); best = id; }
+      });
+      links.forEach(function (a) { a.classList.toggle('on', best && a === byId[best]); });
+    }, { rootMargin: '-10% 0px -55% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
