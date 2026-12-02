@@ -1,0 +1,5 @@
+#pragma once
+
+#ifndef COOKEDEARS_RT_NONBLOCKING
+#define COOKEDEARS_RT_NONBLOCKING
+#endif
