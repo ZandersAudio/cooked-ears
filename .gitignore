@@ -1,0 +1,15 @@
+build/
+build-*/
+cmake-build-*/
+out/
+
+coverage.xml
+
+.vscode/
+.idea/
+*.user
+*.swp
+
+.DS_Store
+
+JUCE/
