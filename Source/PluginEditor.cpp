@@ -55,14 +55,7 @@ CookedEarsAudioProcessorEditor::CookedEarsAudioProcessorEditor (CookedEarsAudioP
     addAndMakeVisible (nudgeKey);
 
     sourceWindow.onStep = [this] (int delta) { stepSource (delta); };
-    sourceWindow.onMenu = [this]
-    {
-        Zanders::LookAndFeel::showMenu (buildSourceMenu(), sourceWindow, [safe = juce::Component::SafePointer<CookedEarsAudioProcessorEditor> (this)] (int result)
-        {
-            if (safe != nullptr)
-                safe->chooseFromMenu (result);
-        });
-    };
+    sourceWindow.onMenu = [this] { showSourceMenu(); };
 
     setupPanel.onChange = [this] (SettingId id, double value)
     {
@@ -269,6 +262,16 @@ juce::PopupMenu CookedEarsAudioProcessorEditor::buildSourceMenu()
     if (added == 0)
         menu.addItem (-1, "NO TAKES HERE YET", false, false);
     return menu;
+}
+
+void CookedEarsAudioProcessorEditor::showSourceMenu()
+{
+    juce::Component::SafePointer<CookedEarsAudioProcessorEditor> safe (this);
+    Zanders::LookAndFeel::showMenu (buildSourceMenu(), sourceWindow, [safe] (int result)
+    {
+        if (safe != nullptr)
+            safe->chooseFromMenu (result);
+    });
 }
 
 void CookedEarsAudioProcessorEditor::chooseFromMenu (int result)

@@ -27,6 +27,7 @@ public:
     void showSetup (bool show);
     juce::PopupMenu buildSourceMenu();
     void chooseFromMenu (int result);
+    void showSourceMenu();
     void stepSource (int delta);
 
     juce::String getStatusText() const        { return statusText; }

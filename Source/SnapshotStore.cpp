@@ -25,7 +25,14 @@ namespace CookedEars
 
     SnapshotStore::~SnapshotStore()
     {
-        stopAndFlush();
+        try
+        {
+            stopAndFlush();
+        }
+        catch (...)
+        {
+            jassertfalse;
+        }
     }
 
     void SnapshotStore::startThread()

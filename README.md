@@ -1,6 +1,6 @@
 # ZandersCookedEars
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=tape-stop_cooked-ears&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=tape-stop_cooked-ears)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=ZandersAudio_cooked-ears&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ZandersAudio_cooked-ears)
 
 A master-bus utility for DAWs (VST3 / AU / AAX / Standalone), built with
 [JUCE](https://juce.com). It estimates how tired and used to your mix your ears
