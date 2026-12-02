@@ -125,6 +125,7 @@ namespace CookedEars
 
         std::atomic<std::int64_t> storeBytes { 0 };
         std::atomic<bool> writing { false };
+        std::atomic<bool> servicing { false };
         juce::FlacAudioFormat flac;
     };
 }

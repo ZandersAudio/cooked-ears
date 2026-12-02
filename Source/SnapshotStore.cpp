@@ -105,12 +105,14 @@ namespace CookedEars
         const auto deadline = juce::Time::getMillisecondCounter() + (juce::uint32) timeoutMs;
         while (juce::Time::getMillisecondCounter() < deadline)
         {
+            const bool drained = ring.pendingFrames() == 0 && ring.pendingMarkers() == 0;
+            const bool between = ! servicing.load();
             bool idle = false;
             {
                 const juce::ScopedLock sl (lock);
                 idle = ! contextChanged && servedSerial == requestSerial;
             }
-            if (idle && ring.pendingFrames() == 0 && ring.pendingMarkers() == 0 && ! player.hasPendingClip())
+            if (drained && between && idle && ! player.hasPendingClip())
                 return true;
             if (! isThreadRunning())
                 serviceOnce();
@@ -130,6 +132,7 @@ namespace CookedEars
 
     void SnapshotStore::serviceOnce()
     {
+        servicing.store (true);
         Context now;
         bool rescanNeeded = false;
         {
@@ -156,6 +159,7 @@ namespace CookedEars
             lastCapCheck = tick;
             enforceCap (now);
         }
+        servicing.store (false);
     }
 
     void SnapshotStore::onMarker (const RecordMarker& marker)
@@ -188,7 +192,7 @@ namespace CookedEars
 
         auto take = std::make_unique<OpenTake>();
         const auto backlog = (double) ring.pendingFrames() / juce::jmax (1.0, marker.sampleRate);
-        const auto wall = juce::jmax (juce::Time::currentTimeMillis() - (std::int64_t) (backlog * 1000.0), lastTakeEndMs);
+        const auto wall = juce::jmax<std::int64_t> (juce::Time::currentTimeMillis() - (std::int64_t) (backlog * 1000.0), lastTakeEndMs);
         auto& info = take->info;
         info.id = juce::Time (wall).formatted ("%Y%m%d-%H%M%S") + "-"
                 + juce::String::toHexString (juce::Random::getSystemRandom().nextInt()).paddedLeft ('0', 8).substring (0, 6);
@@ -287,7 +291,7 @@ namespace CookedEars
             return;
         }
         info.bytes = sizeOfTake (info.audioFile);
-        lastTakeEndMs = juce::jmax (lastTakeEndMs, info.wallStartMs + (std::int64_t) std::ceil (info.seconds() * 1000.0));
+        lastTakeEndMs = juce::jmax<std::int64_t> (lastTakeEndMs, info.wallStartMs + (std::int64_t) std::ceil (info.seconds() * 1000.0));
 
         Context ctx;
         {
@@ -323,7 +327,7 @@ namespace CookedEars
         std::sort (found.begin(), found.end(), [] (const TakeInfo& a, const TakeInfo& b) { return a.wallStartMs < b.wallStartMs; });
 
         for (const auto& t : found)
-            lastTakeEndMs = juce::jmax (lastTakeEndMs, t.wallStartMs + (std::int64_t) std::ceil (t.seconds() * 1000.0));
+            lastTakeEndMs = juce::jmax<std::int64_t> (lastTakeEndMs, t.wallStartMs + (std::int64_t) std::ceil (t.seconds() * 1000.0));
 
         const juce::ScopedLock sl (lock);
         takes = std::move (found);

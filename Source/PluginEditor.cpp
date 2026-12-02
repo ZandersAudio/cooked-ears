@@ -57,7 +57,7 @@ CookedEarsAudioProcessorEditor::CookedEarsAudioProcessorEditor (CookedEarsAudioP
     sourceWindow.onStep = [this] (int delta) { stepSource (delta); };
     sourceWindow.onMenu = [this]
     {
-        Zanders::LookAndFeel::showMenu (buildSourceMenu(), sourceWindow, [safe = juce::Component::SafePointer (this)] (int result)
+        Zanders::LookAndFeel::showMenu (buildSourceMenu(), sourceWindow, [safe = juce::Component::SafePointer<CookedEarsAudioProcessorEditor> (this)] (int result)
         {
             if (safe != nullptr)
                 safe->chooseFromMenu (result);
@@ -77,8 +77,8 @@ CookedEarsAudioProcessorEditor::CookedEarsAudioProcessorEditor (CookedEarsAudioP
 
     setOpaque (true);
     setResizable (true, true);
-    if (auto* constrainer = getConstrainer())
-        constrainer->setFixedAspectRatio ((double) kDesignWidth / (double) kDesignHeight);
+    if (auto* aspect = getConstrainer())
+        aspect->setFixedAspectRatio ((double) kDesignWidth / (double) kDesignHeight);
     setResizeLimits ((int) kDesignWidth, (int) kDesignHeight, (int) (kDesignWidth * 2.0f), (int) (kDesignHeight * 2.0f));
     setSize ((int) kDesignWidth, (int) kDesignHeight);
 
